@@ -3,8 +3,10 @@ from heapq import heappush, heappop
 
 
 def main():
-    name = os.listdir('/input')[0]
-    with open('/input/' + name, 'rb') as f:
+    in_dir = os.environ.get('MAKEFUN_INPUT_DIR', '/input')
+    out_dir = os.environ.get('MAKEFUN_OUTPUT_DIR', '/output')
+    name = os.listdir(in_dir)[0]
+    with open(in_dir + '/' + name, 'rb') as f:
         nums = list(map(int, f.read().split()))
     n = nums[0]
     m = nums[1]
@@ -91,8 +93,8 @@ def main():
                     ans[i] = val
 
     out = '\n'.join(map(str, ans)) + '\n'
-    os.makedirs('/output', exist_ok=True)
-    with open('/output/' + name[:-3] + '.out', 'w') as f:
+    os.makedirs(out_dir, exist_ok=True)
+    with open(out_dir + '/' + name[:-3] + '.out', 'w') as f:
         f.write(out)
 
 
